@@ -2359,15 +2359,17 @@ public class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
       CollapseEmptyOrNot collapseEmptyOrNot,
       AllowLeadingBlankLine allowLeadingBlank,
       AllowTrailingBlankLine allowTrailingBlank) {
-    sync(node);
     switch (node.getKind()) {
       case BLOCK -> {
+        sync(node);
         builder.space();
         visitBlock((BlockTree) node, collapseEmptyOrNot, allowLeadingBlank, allowTrailingBlank);
       }
       default -> {
         builder.open(plusTwo);
-        builder.breakOp(" ");
+        sync(node);
+//        builder.breakOp(" ");
+        builder.forcedBreak();
         scan(node, null);
         builder.close();
       }

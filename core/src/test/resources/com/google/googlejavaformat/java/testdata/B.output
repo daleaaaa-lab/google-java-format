@@ -9,8 +9,25 @@ class B {
   void f() {
     LABEL:
     while (true != false) {
-      if (false == true) break;
-      if (false == false) break LABEL;
+      if (false == true)
+        break;
+      if (false == false)
+        break LABEL;
     }
+
+    if (false == true)
+      break;
+
+    if (false == true)
+      break; // comment
+
+    if (false == true) // comment
+      break;
+
+    while (true != false)
+      break;
+
+    for (int i = 0; i < 10; i++)
+      break;
   }
 }
